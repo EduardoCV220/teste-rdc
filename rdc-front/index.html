@@ -1,0 +1,103 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RDC Pedido</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <input type="text" id="filterName" placeholder="Nome do cliente">
+            <select id="filterStatus">
+                <option value="">Todos os status</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="btn-blue" onclick="openModal(orderModal)">Adicionar Pedido</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th colspan="3">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+        </table>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <h2>Novo Pedido</h2>
+
+            <input type="text" required id="customerName" placeholder="Nome do cliente">
+            <input type="text" id="discount" placeholder="Desconto">
+            <input type="text" id="taxes" placeholder="Impostos">
+            <textarea id="notes" name="notes" placeholder="Notas"></textarea>
+
+            <div class="items" id="items">
+                <h4>Itens</h4>
+            </div>
+
+            <button class="btn-blue" onclick="addItem()">Adicionar Item</button>
+
+            <div class="modal-footer">
+                <button class="btn-red" onclick="closeModal(orderModal)">Cancelar</button>
+                <button class="btn-blue" onclick="saveOrder()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="orderVisualizeModal">
+        <div class="modal-content">
+            <h2>Visualizar Pedido</h2>
+
+            <input type="text" disabled id="customerName" placeholder="Nome do cliente">
+            <input type="text" disabled id="discount" placeholder="Desconto">
+            <input type="text" disabled id="taxes" placeholder="Impostos">
+            <textarea id="notes" disabled name="notes" placeholder="Notas"></textarea>
+
+            <div class="items" id="visualize-items">
+                <h4>Itens</h4>
+            </div>
+
+
+            <div class="modal-footer">
+                <button class="btn-red" onclick="closeModal(orderVisualizeModal)">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="orderStatusUpdateModal">
+        <div class="modal-content">
+            <h2 class="text-center"> Selecione o Novo Status</h2>
+            <select class="status" id="status-select">
+
+            </select>
+            <div class="modal-footer">
+                <button class="btn-red" onclick="closeModal(orderStatusUpdateModal)">Cancelar</button>
+                <button class="btn-blue" id="btnUpdateOrderStatus">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="global-loading" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+</body>
+
+<script src="./js/script.js"></script>
+<script src="./js/orders.js"></script>
+
+</html>
