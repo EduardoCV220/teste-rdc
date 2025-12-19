@@ -20,15 +20,17 @@ docker compose up -d --build
 
 ### 2.Instalar dependências do Laravel
 
-docker compose exec -it {container.id} composer install
+docker exec -it {container.id} composer install
 
 ### 3.Rodar as Migrations
 
-docker compose exec -it {container.id} php artisan migrate
+docker exec -it {container.id} php artisan migrate
 
 ## Observações
 
 Não é necessário trocar nada no .ENV os dados necessários para que o sistema funcione já se encontram configurados via Nginx e Docker
+
+Para pegar o id do container use o comando docker ps
 
 Frontend se encontra em Localhost:8080
 
